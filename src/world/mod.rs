@@ -1,8 +1,6 @@
 pub mod generator;
-pub mod serializer;
 
 pub use generator::WorldGenerator;
-pub use serializer::WorldSerializer;
 
 use std::collections::HashMap;
 
@@ -95,6 +93,10 @@ impl World {
 
     pub fn has_chunk(&self, position: &ChunkPosition) -> bool {
         self.chunks.contains_key(position)
+    }
+
+    pub fn chunks(&self) -> impl Iterator<Item = (&ChunkPosition, &Chunk)> {
+        self.chunks.iter()
     }
 
     pub fn block_registry(&self) -> &BlockRegistry {

@@ -24,7 +24,7 @@ impl WorldGenerator {
                         Block::AIR
                     } else if world_y == surface_height {
                         Block::GRASS
-                    } else if world_y > surface_height - dirt_depth {
+                    } else if world_y >= surface_height - dirt_depth {
                         Block::DIRT
                     } else {
                         Block::STONE

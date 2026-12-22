@@ -1,5 +1,8 @@
 use crate::Block;
 
+pub mod position;
+pub use position::ChunkPosition;
+
 pub const CHUNK_SIZE: usize = 16;
 pub const CHUNK_VOLUME: usize = CHUNK_SIZE * CHUNK_SIZE * CHUNK_SIZE;
 
@@ -47,6 +50,13 @@ impl Chunk {
         &self.blocks
     }
 
+    pub fn from_blocks(blocks: [Block; CHUNK_VOLUME]) -> Self {
+        Self {
+            blocks,
+            dirty: true,
+        }
+    }
+
     pub fn fill(&mut self, block: Block) {
         self.blocks.fill(block);
         self.dirty = true;
@@ -68,26 +78,5 @@ impl Chunk {
 impl Default for Chunk {
     fn default() -> Self {
         Self::new()
-    }
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct ChunkPosition {
-    pub x: i32,
-    pub y: i32,
-    pub z: i32,
-}
-
-impl ChunkPosition {
-    pub const fn new(x: i32, y: i32, z: i32) -> Self {
-        Self { x, y, z }
-    }
-
-    pub const fn offset(&self, x: i32, y: i32, z: i32) -> Self {
-        Self {
-            x: self.x + x,
-            y: self.y + y,
-            z: self.z + z,
-        }
     }
 }
