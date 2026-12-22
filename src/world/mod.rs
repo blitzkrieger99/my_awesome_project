@@ -1,3 +1,9 @@
+pub mod generator;
+pub mod serializer;
+
+pub use generator::WorldGenerator;
+pub use serializer::WorldSerializer;
+
 use std::collections::HashMap;
 
 use crate::{Block, BlockRegistry, CHUNK_SIZE, Chunk, ChunkPosition};
@@ -22,6 +28,17 @@ impl World {
         }
 
         self.add_chunk(position, Chunk::new());
+        true
+    }
+
+    pub fn generate_chunk(&mut self, generator: &WorldGenerator, position: ChunkPosition) -> bool {
+        if self.has_chunk(&position) {
+            return false;
+        }
+
+        let chunk = generator.generate(position);
+        self.add_chunk(position, chunk);
+
         true
     }
 

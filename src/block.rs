@@ -7,6 +7,9 @@ pub struct Block {
 
 impl Block {
     pub const AIR: Self = Self { id: 0 };
+    pub const GRASS: Self = Self { id: 1 };
+    pub const DIRT: Self = Self { id: 2 };
+    pub const STONE: Self = Self { id: 3 };
 
     pub const fn new(id: u16) -> Self {
         Self { id }
